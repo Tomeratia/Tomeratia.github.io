@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     /* ─── TOKENS ─── */
     :root {
@@ -312,14 +313,16 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
       transition: border-color .25s, transform .25s;
     }
     .publication-card:hover {
       border-color: rgba(16,185,129,.4);
       transform: translateY(-4px);
+    }
+    .publication-top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
     .publication-icon {
       flex-shrink: 0;
@@ -343,7 +346,6 @@
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 6px;
     }
     .publication-desc {
       font-size: .875rem;
@@ -351,10 +353,12 @@
       line-height: 1.6;
     }
     .publication-links {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 10px 24px;
     }
     .publication-link {
       display: inline-flex; align-items: center; gap: 6px;
@@ -366,10 +370,6 @@
     }
     .publication-link:hover { color: var(--accent); }
     .publication-link i { font-size: 14px; }
-    @media (max-width: 640px) {
-      .publication-card { flex-direction: column; align-items: flex-start; }
-      .publication-links { flex-direction: row; flex-wrap: wrap; }
-    }
 
     /* ─── CONTACT ─── */
     #contact { background: var(--bg2); }
@@ -809,10 +809,12 @@
     <h2 class="section-title reveal">Published Research</h2>
 
     <div class="publication-card reveal">
-      <div class="publication-icon"><i class="bi bi-journal-check"></i></div>
-      <div class="publication-body">
-        <p class="publication-venue">IEEE Access</p>
-        <h3 class="publication-title">[1] T. Atia, Y. Aperstein, and A. Apartsin, "SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications," (published in IEEE Access).</h3>
+      <div class="publication-top">
+        <div class="publication-icon"><i class="bi bi-journal-check"></i></div>
+        <div class="publication-body">
+          <p class="publication-venue">IEEE Access</p>
+          <h3 class="publication-title">T. Atia, Y. Aperstein, and A. Apartsin, "SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications," (published in IEEE Access).</h3>
+        </div>
       </div>
       <div class="publication-links">
         <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener" class="publication-link">
