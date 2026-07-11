@@ -319,38 +319,24 @@
       border-color: rgba(16,185,129,.4);
       transform: translateY(-4px);
     }
-    .publication-top {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .publication-icon {
-      flex-shrink: 0;
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(16,185,129,.12);
-      color: var(--accent);
-      font-size: 1.4rem;
-    }
-    .publication-body { flex: 1; }
     .publication-venue {
       font-family: var(--mono);
       font-size: .7rem;
       color: var(--accent);
       letter-spacing: .08em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .publication-title {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 8px;
     }
-    .publication-desc {
+    .publication-authors {
       font-size: .875rem;
       color: var(--muted);
-      line-height: 1.6;
     }
     .publication-links {
       margin-top: 20px;
@@ -809,13 +795,9 @@
     <h2 class="section-title reveal">Published Research</h2>
 
     <div class="publication-card reveal">
-      <div class="publication-top">
-        <div class="publication-icon"><i class="bi bi-journal-check"></i></div>
-        <div class="publication-body">
-          <p class="publication-venue">IEEE Access</p>
-          <h3 class="publication-title">T. Atia, Y. Aperstein, and A. Apartsin, "SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications," (published in IEEE Access).</h3>
-        </div>
-      </div>
+      <p class="publication-venue">IEEE Access</p>
+      <h3 class="publication-title">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</h3>
+      <p class="publication-authors">T. Atia, Y. Aperstein, and A. Apartsin</p>
       <div class="publication-links">
         <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener" class="publication-link">
           <i class="bi bi-file-earmark-text"></i>
