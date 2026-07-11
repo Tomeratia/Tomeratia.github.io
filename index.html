@@ -289,18 +289,11 @@
       line-height: 1.65;
       flex: 1;
     }
-    .project-publish {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
     .project-footer {
       margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 10px 16px;
+      display: flex; gap: 10px;
     }
     .project-link {
       display: inline-flex; align-items: center; gap: 6px;
@@ -311,7 +304,72 @@
     }
     .project-link:hover { color: var(--accent); }
     .project-link svg { width: 14px; height: 14px; }
-    .project-link i { font-size: 14px; }
+
+    /* ─── PUBLICATIONS ─── */
+    #publications { background: var(--bg2); }
+    .publication-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      transition: border-color .25s, transform .25s;
+    }
+    .publication-card:hover {
+      border-color: rgba(16,185,129,.4);
+      transform: translateY(-4px);
+    }
+    .publication-icon {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(16,185,129,.12);
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+    .publication-body { flex: 1; }
+    .publication-venue {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .publication-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .publication-desc {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .publication-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .publication-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color .2s;
+    }
+    .publication-link:hover { color: var(--accent); }
+    .publication-link i { font-size: 14px; }
+    @media (max-width: 640px) {
+      .publication-card { flex-direction: column; align-items: flex-start; }
+      .publication-links { flex-direction: row; flex-wrap: wrap; }
+    }
 
     /* ─── CONTACT ─── */
     #contact { background: var(--bg2); }
@@ -598,6 +656,7 @@
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Publications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button id="theme-toggle" aria-label="Toggle theme">
@@ -713,19 +772,10 @@
           <p class="project-tag">NLP · Large Language Models</p>
           <h3 class="project-title">SeaAlert</h3>
           <p class="project-desc">Critical information extraction from maritime distress communications using Large Language Models.</p>
-          <p class="project-publish"><i class="bi bi-journal-check"></i> Published in IEEE Xplore</p>
           <div class="project-footer">
             <a href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener" class="project-link">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
               Source Code
-            </a>
-            <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener" class="project-link">
-              <i class="bi bi-box-arrow-up-right"></i>
-              Live Demo
-            </a>
-            <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener" class="project-link">
-              <i class="bi bi-journal-text"></i>
-              Read Paper
             </a>
           </div>
         </div>
@@ -746,6 +796,35 @@
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Publications -->
+<section id="publications">
+  <div class="container">
+    <p class="section-label reveal">// Publications</p>
+    <h2 class="section-title reveal">Published Research</h2>
+
+    <div class="publication-card reveal">
+      <div class="publication-icon"><i class="bi bi-journal-check"></i></div>
+      <div class="publication-body">
+        <p class="publication-venue">IEEE Xplore</p>
+        <h3 class="publication-title">SeaAlert: Critical Information Extraction from Maritime Distress Communications Using Large Language Models</h3>
+        <p class="publication-desc">Research paper on applying LLMs to extract critical, structured information from maritime distress communications, published in IEEE Xplore.</p>
+      </div>
+      <div class="publication-links">
+        <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener" class="publication-link">
+          <i class="bi bi-file-earmark-text"></i>
+          Read Paper
+        </a>
+        <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener" class="publication-link">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Live Demo
+        </a>
+      </div>
     </div>
   </div>
 </section>
