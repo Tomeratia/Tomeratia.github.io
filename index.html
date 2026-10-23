@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tomer Atia • Portfolio</title>
-  <meta name="description" content="Tomer Atia - Computer Science Student">
+  <meta name="description" content="Tomer Atia - Computer Science M.Sc. Student">
   <link rel="icon" href="assets/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -670,7 +670,7 @@
 <section id="home">
   <div class="hero-inner">
     <div class="reveal">
-      <p class="hero-eyebrow">// Computer Science Student</p>
+      <p class="hero-eyebrow">// Computer Science M.Sc. Student</p>
       <h1 class="hero-title">Tomer<br><span>Atia</span></h1>
       <p class="hero-sub">
         Building intelligent systems at the intersection of<br>
@@ -704,11 +704,11 @@
     <h2 class="section-title reveal">Background</h2>
     <div class="about-grid">
       <div class="about-text reveal" id="about-text">
-        I'm a Computer Science student at the Holon Institute of Technology (HIT), holding a <strong>GPA of 95</strong>, with a strong focus on deep learning - particularly in computer vision, NLP, and generative AI.<br><br>
+        I'm a Computer Science M.Sc. student at the Weizmann Institute of Science and a B.Sc. graduate <strong>with high distinction (summa cum laude)</strong> from the Holon Institute of Technology (HIT), with a strong focus on deep learning - particularly in computer vision, NLP, and generative AI.<br><br>
         My research focuses on building end-to-end systems that apply deep learning to safety-critical real-world problems, with a particular emphasis on maritime applications - from synthetic data generation pipelines to ASR-robust NLP classification systems.<br><br>
         My work involves leveraging generative models for data augmentation and developing robust architectures that operate under real-world constraints, spanning domains from maritime safety to medical image segmentation.
         <div class="stats-bar">
-          <div class="stat-item"><span class="stat-number" data-target="95">0</span><span class="stat-label">GPA</span></div>
+          <div class="stat-item"><span class="stat-number" data-target="96.31">0</span><span class="stat-label">GPA</span></div>
           <div class="stat-item"><span class="stat-number" data-target="3">0</span><span class="stat-label">Projects</span></div>
           <div class="stat-item"><span class="stat-number" data-target="4">0</span><span class="stat-label">AI Fields</span></div>
         </div>
@@ -983,7 +983,7 @@ window.addEventListener('scroll', () => {
       function update(now) {
         const t = Math.min((now - start) / duration, 1);
         const ease = 1 - Math.pow(1 - t, 3);
-        el.textContent = Math.round(ease * target);
+        el.textContent = Number.isInteger(target) ? Math.round(ease * target) : (ease * target).toFixed(2);
         if (t < 1) requestAnimationFrame(update);
       }
       requestAnimationFrame(update);
