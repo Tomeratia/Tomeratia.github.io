@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tomer Atia</title>
   <meta name="description" content="Tomer Atia - Computer Science M.Sc. Student at the Weizmann Institute of Science">
-  <link rel="icon" href="assets/profile.jpg">
+  <link rel="icon" href="assets/profile.jpg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -198,15 +198,8 @@
     .work.published { border: 2px solid var(--heading); }
     .work .topic { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
     .work p { font-size: .9rem; margin-top: 8px; flex: 1; }
-    .work .badge, .pub-badge {
-      align-self: flex-start;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--heading); color: var(--bg);
-      font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 3px;
-      margin-bottom: 12px; text-decoration: none;
-    }
-    .work .badge:hover { color: var(--bg); opacity: .85; text-decoration: none; }
+    .pub-note { font-size: .95rem; font-weight: 600; color: var(--heading); margin-top: 4px; }
+    .work .pub-note { font-size: .9rem; margin-top: 10px; }
     .work .work-links { margin-top: 12px; display: flex; gap: 14px; font-size: .9rem; }
 
     /* ─── צור קשר ─── */
@@ -294,10 +287,9 @@
   <section id="about">
     <div class="intro">
       <div class="profile">
-        <img src="assets/profile.jpg" alt="Tomer Atia">
+        <img src="assets/profile.jpg?v=2" alt="Tomer Atia">
         <div class="profile-name">Tomer Atia</div>
         <div class="profile-role">M.Sc. Student, Computer Science<br>Weizmann Institute of Science</div>
-        <a class="profile-mail" href="mailto:tomeratia44@gmail.com">tomeratia44@gmail.com</a>
         <div class="socials">
           <a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://github.com/Tomeratia" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
@@ -341,11 +333,11 @@
 
     <div class="pub featured">
       <div>
-        <div class="pub-badge"><i class="bi bi-award"></i> Published · IEEE Access</div>
         <div class="pub-title">
           <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</a>
         </div>
         <div class="pub-authors"><span class="me">T. Atia</span>, Y. Aperstein, and A. Apartsin</div>
+        <div class="pub-note">Published in <em>IEEE Access</em></div>
         <div class="pub-links">
           <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">project page</a>
           <span aria-hidden="true">/</span>
@@ -375,10 +367,10 @@
       </article>
 
       <article class="work published">
-        <a class="badge" href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener"><i class="bi bi-award"></i> Published · IEEE Access</a>
         <h3>SeaAlert</h3>
         <div class="topic">NLP · LLMs</div>
         <p>Robust severity classification and LLM-based information extraction for noisy maritime distress communications.</p>
+        <div class="pub-note">Published in <em>IEEE Access</em></div>
         <div class="work-links">
           <a class="mark-link" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">&gt;Project Page</a>
           <a class="mark-link" href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">&gt;Code</a>
