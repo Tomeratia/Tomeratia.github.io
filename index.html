@@ -3,992 +3,479 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tomer Atia • Portfolio</title>
-  <meta name="description" content="Tomer Atia - Computer Science M.Sc. Student">
+  <title>Tomer Atia</title>
+  <meta name="description" content="Tomer Atia - Computer Science M.Sc. Student at the Weizmann Institute of Science">
   <link rel="icon" href="assets/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
-    /* ─── TOKENS ─── */
+    /* ─── משתני עיצוב ─── */
     :root {
-      --bg:       #0a0a0a;
-      --bg2:      #111111;
-      --bg3:      #191919;
-      --border:   #252525;
-      --text:     #e8e8e8;
-      --muted:    #6b7280;
-      --accent:   #10b981;
-      --accent2:  #34d399;
-      --accent-dim: rgba(16,185,129,.12);
-      --font:     'DM Sans', sans-serif;
-      --mono:     'JetBrains Mono', monospace;
-      --radius:   14px;
-      --shadow:   0 0 0 1px var(--border);
+      --bg:        #ffffff;
+      --bg-soft:   #f5f5f5;
+      --text:      #2a2a2a;
+      --heading:   #000000;
+      --muted:     #6e6e6e;
+      --rule:      #000000;
+      --border:    #e2e2e2;
+      --link:      #000000;
+      --link-hover:#555555;
+      --mark:      rgba(0, 0, 0, .10);
+      --highlight: #f4f4f4;
+      --header-bg: #000000;
+      --header-fg: #ffffff;
+      --badge:     #444444;
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans:  'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+      --maxw: 980px;
+    }
+    [data-theme="dark"] {
+      --bg:        #0d0d0d;
+      --bg-soft:   #171717;
+      --text:      #d4d4d4;
+      --heading:   #ffffff;
+      --muted:     #8c8c8c;
+      --rule:      #ffffff;
+      --border:    #2a2a2a;
+      --link:      #ffffff;
+      --link-hover:#bdbdbd;
+      --mark:      rgba(255, 255, 255, .14);
+      --highlight: #181818;
+      --header-bg: #000000;
+      --header-fg: #ffffff;
+      --badge:     #bdbdbd;
     }
 
-    /* ─── RESET ─── */
+    /* ─── בסיס ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      transition: background .25s, color .25s;
     }
     img { display: block; max-width: 100%; }
-    a { color: var(--accent); text-decoration: none; transition: color .2s; }
-    a:hover { color: var(--accent2); }
+    a { color: var(--link); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+    .nav a, .brand, .socials a, .pub-title a { text-decoration: none; }
+    a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
+    strong { font-weight: 600; color: var(--heading); }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
-    /* ─── SCROLLBAR ─── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 100;
-      background: rgba(10,10,10,.85);
-      backdrop-filter: blur(14px) saturate(180%);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 8px 20px;
-      display: flex; align-items: center; gap: 4px;
-      min-width: min(640px, calc(100vw - 32px));
-      justify-content: space-between;
+    /* ─── כותרת עליונה ─── */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      color: var(--header-fg);
     }
-    .nav-brand {
-      font-family: var(--mono);
-      font-size: .85rem;
-      color: var(--accent);
+    .header-inner {
+      max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.7rem; font-weight: 500;
+      color: var(--header-fg);
+      letter-spacing: .005em;
       white-space: nowrap;
     }
-    .nav-links {
-      display: flex; gap: 4px;
-      list-style: none;
+    .brand:hover { color: var(--header-fg); text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav a {
+      color: rgba(255,255,255,.78);
+      font-size: .95rem; font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
     }
-    .nav-links a {
-      font-size: .85rem;
-      color: var(--muted);
-      padding: 5px 14px;
-      border-radius: 99px;
+    .nav a:hover, .nav a.active { color: #fff; text-decoration: none; border-bottom-color: #fff; }
+    #theme-toggle {
+      background: none; border: 1px solid rgba(255,255,255,.3); color: rgba(255,255,255,.85);
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: .9rem; transition: border-color .2s, color .2s;
+    }
+    #theme-toggle:hover { border-color: #fff; color: #fff; }
+    #menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+    /* ─── פתיח: תמונה + ביו ─── */
+    #about { padding: 48px 0 8px; }
+    .intro {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .profile { text-align: center; }
+    .profile img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+      border-radius: 4px;
+    }
+    .profile-name {
+      font-family: var(--serif); font-size: 1.35rem; font-weight: 500;
+      color: var(--heading); margin-top: 14px; line-height: 1.3;
+    }
+    .profile-role { font-size: .9rem; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+    .profile-mail { font-size: .88rem; margin-top: 10px; display: inline-block; }
+    .socials { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+    .socials a {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--heading); color: var(--heading);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem;
       transition: background .2s, color .2s;
     }
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: var(--bg3);
-      color: var(--text);
-    }
+    .socials a:hover { background: var(--heading); color: var(--bg); text-decoration: none; }
 
-    /* ─── HERO ─── */
-    #home {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 100px 0 60px;
-      position: relative;
-      overflow: hidden;
+    .bio p { margin-bottom: 16px; }
+    .bio p:last-child { margin-bottom: 0; }
+    .interests {
+      margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: .93rem; color: var(--muted);
     }
-    .hero-inner {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px 0 80px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 64px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: .8rem;
-      color: var(--accent);
-      letter-spacing: .08em;
-      margin-bottom: 16px;
-    }
-    .hero-title {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -.02em;
-      margin-bottom: 20px;
-    }
-    .hero-title span { color: var(--accent); }
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      margin-bottom: 36px;
-      max-width: 480px;
-      line-height: 1.7;
-    }
-    .hero-pills {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 36px;
-    }
-    .pill {
-      font-family: var(--mono);
-      font-size: .75rem;
-      padding: 4px 12px;
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      color: var(--muted);
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 22px;
-      border-radius: 99px;
-      font-size: .9rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: transform .18s, box-shadow .18s, opacity .18s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-accent {
-      background: var(--accent);
-      color: #000;
-      box-shadow: 0 0 24px rgba(16,185,129,.3);
-    }
-    .btn-accent:hover { color: #000; box-shadow: 0 0 32px rgba(16,185,129,.45); }
-    .btn-ghost {
-      background: var(--bg3);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .interests span { color: var(--text); }
 
-    .hero-photo {
-      width: 260px; height: 260px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      box-shadow: 0 0 0 8px var(--accent-dim);
-      transition: box-shadow .3s;
+    /* ─── קישור מודגש בסגנון מרקר ─── */
+    .mark-link {
+      color: var(--heading); font-weight: 500;
+      background: linear-gradient(transparent 55%, var(--mark) 55%);
+      padding: 0 2px;
     }
-    .hero-photo:hover { box-shadow: 0 0 0 12px var(--accent-dim); }
+    .mark-link:hover { color: var(--heading); text-decoration: none; background: var(--mark); }
 
-    /* ─── SECTION WRAPPER ─── */
-    section { padding: 80px 0; }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-    .section-label {
-      font-family: var(--mono);
-      font-size: .75rem;
-      color: var(--accent);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+    /* ─── כותרות סעיפים ─── */
+    section.block { padding: 8px 0 12px; }
+    hr.rule { border: none; border-top: 2px solid var(--rule); margin: 44px 0 0; }
     .section-title {
-      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin-bottom: 48px;
+      font-family: var(--serif);
+      font-size: 2.3rem; font-weight: 500;
+      color: var(--heading);
+      letter-spacing: -.005em;
+      margin: 26px 0 22px;
     }
 
-    /* ─── DIVIDER ─── */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      max-width: 1100px;
-      margin: 0 auto;
+    /* ─── פרסומים (שורה עם תמונה ממוזערת) ─── */
+    .pub {
+      padding: 20px 24px; border-radius: 6px;
+      border-left: 3px solid var(--link);
     }
+    .pub.featured { background: var(--highlight); }
+    .pub-title {
+      font-family: var(--sans); font-size: 1.05rem; font-weight: 600;
+      color: var(--heading); line-height: 1.45;
+    }
+    .pub-title a { color: inherit; }
+    .pub-authors { font-size: .95rem; margin-top: 6px; }
+    .pub-authors .me { font-weight: 600; color: var(--heading); }
+    .pub-venue { font-size: .95rem; font-style: italic; color: var(--muted); margin-top: 2px; }
+    .pub-links { margin-top: 10px; font-size: .92rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .pub-desc { font-size: .93rem; color: var(--muted); margin-top: 10px; }
 
-    /* ─── ABOUT ─── */
-    #about { background: var(--bg2); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
+    /* ─── כרטיסי פרויקטים ─── */
+    .works {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
     }
-    .about-text {
-      font-size: 1rem;
-      color: #b0b0b0;
-      line-height: 1.8;
-    }
-    .about-text strong { color: var(--text); font-weight: 600; }
-    .skills-block h4 {
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      margin-bottom: 12px;
-    }
-    .skills-block + .skills-block { margin-top: 28px; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-tag {
-      font-family: var(--mono);
-      font-size: .75rem;
-      padding: 5px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      transition: border-color .2s, color .2s;
-    }
-    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
-    .skill-tag.accent { border-color: rgba(16,185,129,.4); color: var(--accent); background: var(--accent-dim); }
-
-    /* ─── PROJECTS ─── */
-    #projects { background: var(--bg); }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .project-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color .25s, transform .25s;
-    }
-    .project-card:hover {
-      border-color: rgba(16,185,129,.4);
-      transform: translateY(-4px);
-    }
-    .project-img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      display: block;
-    }
-    .project-body {
-      padding: 24px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-tag {
-      font-family: var(--mono);
-      font-size: .7rem;
-      color: var(--accent);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .project-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .project-desc {
-      font-size: .875rem;
-      color: var(--muted);
-      line-height: 1.65;
-      flex: 1;
-    }
-    .project-published-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 14px;
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(16,185,129,.1);
-      border: 1px solid rgba(16,185,129,.3);
-      border-radius: 999px;
-      padding: 5px 12px;
-      width: fit-content;
-      transition: background .2s;
-    }
-    .project-published-badge:hover { background: rgba(16,185,129,.18); }
-    .project-footer {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex; gap: 10px;
-    }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--muted);
-      transition: color .2s;
-    }
-    .project-link:hover { color: var(--accent); }
-    .project-link svg { width: 14px; height: 14px; }
-
-    /* ─── PUBLICATIONS ─── */
-    #publications { background: var(--bg2); }
-    .publication-card {
+    .work {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px 20px 18px;
+      display: flex; flex-direction: column;
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 28px;
-      transition: border-color .25s, transform .25s;
+      transition: box-shadow .25s, transform .25s, border-color .25s;
     }
-    .publication-card:hover {
-      border-color: rgba(16,185,129,.4);
-      transform: translateY(-4px);
+    .work:hover { box-shadow: 0 10px 28px rgba(0,0,0,.10); transform: translateY(-3px); }
+    [data-theme="dark"] .work:hover { box-shadow: 0 10px 28px rgba(0,0,0,.45); border-color: var(--rule); }
+    .work h3 {
+      font-size: 1.1rem; font-weight: 600; color: var(--heading);
+      margin: 0 0 2px;
     }
-    .publication-venue {
-      font-family: var(--mono);
-      font-size: .85rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .publication-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-    .publication-authors {
-      font-size: .875rem;
-      color: var(--muted);
-    }
-    .publication-links {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-    }
-    .publication-link {
+    .work.published { border: 2px solid var(--heading); }
+    .work .topic { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .work p { font-size: .9rem; margin-top: 8px; flex: 1; }
+    .work .badge, .pub-badge {
+      align-self: flex-start;
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color .2s;
+      background: var(--heading); color: var(--bg);
+      font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 3px;
+      margin-bottom: 12px; text-decoration: none;
     }
-    .publication-link:hover { color: var(--accent); }
-    .publication-link i { font-size: 14px; }
+    .work .badge:hover { color: var(--bg); opacity: .85; text-decoration: none; }
+    .work .work-links { margin-top: 12px; display: flex; gap: 14px; font-size: .9rem; }
 
-    /* ─── CONTACT ─── */
-    #contact { background: var(--bg2); }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
+    /* ─── צור קשר ─── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+    .contact-grid p { margin-bottom: 16px; }
+    .contact-list { list-style: none; font-size: .95rem; }
+    .contact-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .contact-list i { color: var(--muted); width: 18px; }
+    form label { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+    form .field { margin-bottom: 14px; }
+    form input, form textarea {
+      width: 100%; font: inherit; font-size: .95rem;
+      color: var(--text); background: var(--bg);
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 9px 12px; outline: none; transition: border-color .2s;
     }
-    .contact-info p {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 28px;
+    form input:focus, form textarea:focus { border-color: var(--link); }
+    form textarea { min-height: 110px; resize: vertical; }
+    form.was-validated :invalid { border-color: #c0392b; }
+    .btn {
+      font: inherit; font-size: .95rem; font-weight: 500;
+      background: var(--heading); color: var(--bg);
+      border: none; border-radius: 4px; padding: 9px 22px; cursor: pointer;
+      transition: opacity .2s;
     }
-    .contact-links { display: flex; flex-direction: column; gap: 12px; }
-    .contact-link-row {
-      display: flex; align-items: center; gap: 12px;
-      font-size: .9rem;
-      color: var(--muted);
-      transition: color .2s;
-    }
-    .contact-link-row:hover { color: var(--text); }
-    .contact-link-row svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label {
-      display: block;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      margin-bottom: 6px;
-    }
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-family: var(--font);
-      font-size: .9rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color .2s;
-      resize: vertical;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus { border-color: var(--accent); }
-    .form-group textarea { min-height: 100px; }
+    .btn:hover { opacity: .85; }
 
-    /* ─── FOOTER ─── */
+    /* ─── תחתית ─── */
     footer {
-      padding: 28px 0;
+      margin-top: 56px; padding: 22px 0 28px;
       border-top: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer-copy { font-size: .8rem; color: var(--muted); }
-    .footer-mono { font-family: var(--mono); font-size: .75rem; color: var(--border); }
-
-    /* ─── SCROLL INDICATOR ─── */
-    #scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      background: var(--accent);
-      z-index: 200;
-      width: 0%;
-      transition: width .1s linear;
+      font-size: .85rem; color: var(--muted); text-align: center;
     }
 
-    /* ─── BACK TO TOP ─── */
-    #back-top {
-      position: fixed;
-      bottom: 28px; right: 28px;
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .3s, transform .3s, border-color .2s, color .2s;
-      z-index: 100;
+    /* ─── רספונסיבי ─── */
+    @media (max-width: 860px) {
+      .works { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 28px; }
     }
-    #back-top.show { opacity: 1; transform: translateY(0); }
-    #back-top:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ─── REVEAL ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .5s ease, transform .5s ease;
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      #menu-toggle { display: inline-block; }
+      .nav {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--header-bg);
+        padding: 8px 24px 16px;
+      }
+      .nav.open { display: flex; }
+      .nav li { width: 100%; }
+      .nav a { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .intro { grid-template-columns: 1fr; gap: 28px; }
+      .profile { max-width: 240px; margin: 0 auto; }
+      .pub { padding: 16px 18px; }
+      .section-title { font-size: 1.9rem; }
     }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ─── DOT GRID HERO BG ─── */
-    #home {
-      position: relative;
-      overflow: hidden;
-    }
-    #home::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(16,185,129,.18) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-inner { position: relative; z-index: 1; }
-
-    /* ─── MOUSE SPOTLIGHT ─── */
-    #spotlight {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(16,185,129,.06) 0%, transparent 70%);
-      transform: translate(-50%, -50%);
-      transition: opacity .4s;
-      opacity: 0;
-    }
-    [data-theme="dark"] #spotlight { opacity: 1; }
-
-    /* ─── STATS BAR ─── */
-    .stats-bar {
-      display: flex;
-      gap: 40px;
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
-    }
-    .stat-item { display: flex; flex-direction: column; gap: 4px; }
-    .stat-number {
-      font-family: var(--mono);
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: .75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    /* ─── PROJECT IMAGE HOVER ─── */
-    .project-img-wrap {
-      position: relative;
-      overflow: hidden;
-    }
-    .project-img-wrap img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      display: block;
-      transition: transform .4s ease;
-    }
-    .project-img-wrap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(16,185,129,.15);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .project-card:hover .project-img-wrap img { transform: scale(1.05); }
-    .project-card:hover .project-img-wrap::after { opacity: 1; }
-
-    /* ─── PROFILE PULSE ─── */
-    .hero-photo-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-photo-wrap::before,
-    .hero-photo-wrap::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(16,185,129,.3);
-      animation: pulse-ring 3s ease-out infinite;
-    }
-    .hero-photo-wrap::after { animation-delay: 1.5s; }
-    @keyframes pulse-ring {
-      0%   { width: 110%; height: 110%; opacity: .6; }
-      100% { width: 145%; height: 145%; opacity: 0; }
-    }
-    [data-theme="light"] .hero-photo-wrap::before,
-    [data-theme="light"] .hero-photo-wrap::after { border-color: rgba(5,150,105,.25); }
-
-    /* ─── STAGGERED CARDS ─── */
-    .projects-grid .project-card:nth-child(1) { transition-delay: 0ms; }
-    .projects-grid .project-card:nth-child(2) { transition-delay: 80ms; }
-    .projects-grid .project-card:nth-child(3) { transition-delay: 160ms; }
-
-    /* ─── CURSOR BLINK ─── */
-    .cursor {
-      display: inline-block;
-      color: var(--accent);
-      animation: blink .7s step-end infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-
-    /* ─── LIGHT MODE ─── */
-    [data-theme="light"] {
-      --bg:       #f9f9f7;
-      --bg2:      #f0f0ec;
-      --bg3:      #e8e8e2;
-      --border:   #d8d8d0;
-      --text:     #1a1a1a;
-      --muted:    #6b7280;
-      --accent:   #059669;
-      --accent2:  #10b981;
-      --accent-dim: rgba(5,150,105,.1);
-      --shadow:   0 0 0 1px var(--border);
-    }
-    [data-theme="light"] nav { background: rgba(249,249,247,.9); }
-    [data-theme="light"] .about-text { color: #444; }
-
-    /* ─── THEME TOGGLE ─── */
-    #theme-toggle {
-      display: flex; align-items: center; justify-content: center;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
-      transition: border-color .2s, color .2s;
-      flex-shrink: 0;
-    }
-    #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; padding: 0 32px; }
-      .hero-photo { width: 200px; height: 200px; margin: 0 auto; }
-      .hero-photo-wrap { margin: 0 auto; }
-      .hero-pills { justify-content: center; }
-      .hero-actions { justify-content: center; }
-      .hero-sub { margin: 0 auto 36px; }
-      .about-grid,
-      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-      .projects-grid { grid-template-columns: 1fr 1fr; }
-      nav { padding: 8px 16px; }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 580px) {
-      .projects-grid { grid-template-columns: 1fr; }
-      .footer-mono { display: none; }
+    @media (max-width: 560px) {
+      .works { grid-template-columns: 1fr; }
+      .container, .header-inner { padding: 0 16px; }
+      .brand { font-size: 1.45rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- Mouse spotlight -->
-<div id="spotlight"></div>
-
-<!-- Scroll progress -->
-<div id="scroll-progress"></div>
-
-<!-- Nav -->
-<nav>
-  <span class="nav-brand">tomer@atia:~$</span>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button id="theme-toggle" aria-label="Toggle theme">
-    <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-  </button>
-</nav>
-
-<!-- Hero -->
-<section id="home">
-  <div class="hero-inner">
-    <div class="reveal">
-      <p class="hero-eyebrow">// Computer Science M.Sc. Student</p>
-      <h1 class="hero-title">Tomer<br><span>Atia</span></h1>
-      <p class="hero-sub">
-        Building intelligent systems at the intersection of<br>
-        <span id="typing-text"></span><span class="cursor">|</span>
-      </p>
-      <div class="hero-pills">
-        <span class="pill">Deep Learning</span>
-        <span class="pill">Computer Vision</span>
-        <span class="pill">Gen AI</span>
-        <span class="pill">NLP</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-accent">Get In Touch</a>
-        <a href="#projects" class="btn btn-ghost">View Projects</a>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="hero-photo-wrap">
-        <img src="assets/profile.jpg" class="hero-photo" alt="Tomer Atia">
-      </div>
+<!-- כותרת עליונה -->
+<header>
+  <div class="header-inner">
+    <a href="#about" class="brand">Tomer Atia</a>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <ul class="nav" id="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon"></i></button>
+      <button id="menu-toggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
     </div>
   </div>
-</section>
+</header>
 
-<div class="divider"></div>
+<main class="container">
 
-<!-- About -->
-<section id="about">
-  <div class="container">
-    <p class="section-label reveal">// About</p>
-    <h2 class="section-title reveal">Background</h2>
-    <div class="about-grid">
-      <div class="about-text reveal" id="about-text">
-        I'm a Computer Science M.Sc. student at the <strong>Weizmann Institute of Science</strong> and a B.Sc. graduate in Computer Science <strong>with high distinction (summa cum laude)</strong> from the <strong>Holon Institute of Technology (HIT)</strong>, with a strong focus on deep learning - particularly in computer vision, NLP, and generative AI.<br><br>
-        My research focuses on building end-to-end systems that apply deep learning to safety-critical real-world problems, with a particular emphasis on maritime applications - from synthetic data generation pipelines to ASR-robust NLP classification systems.<br><br>
-        My work involves leveraging generative models for data augmentation and developing robust architectures that operate under real-world constraints, spanning domains from maritime safety to medical image segmentation.
-      </div>
-      <div class="reveal">
-        <div class="skills-block">
-          <h4>Languages</h4>
-          <div class="skill-tags">
-            <span class="skill-tag accent">Python</span>
-            <span class="skill-tag accent">SQL</span>
-          </div>
-        </div>
-        <div class="skills-block">
-          <h4>Fields</h4>
-          <div class="skill-tags">
-            <span class="skill-tag">Deep Learning</span>
-            <span class="skill-tag">Computer Vision</span>
-            <span class="skill-tag">Gen AI</span>
-            <span class="skill-tag">NLP</span>
-          </div>
-        </div>
-        <div class="skills-block">
-          <h4>Tools</h4>
-          <div class="skill-tags">
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">Hugging Face</span>
-            <span class="skill-tag">Git</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- Projects -->
-<section id="projects">
-  <div class="container">
-    <p class="section-label reveal">// Research & Projects</p>
-    <h2 class="section-title reveal">Selected Work</h2>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-img-wrap"><img src="assets/stormvision.jpg" alt="StormVision"></div>
-        <div class="project-body">
-          <p class="project-tag">Computer Vision · Diffusion Models</p>
-          <h3 class="project-title">StormVision</h3>
-          <p class="project-desc">Small-object detection for maritime search-and-rescue in stormy sea conditions using diffusion-based synthetic data augmentation.</p>
-          <div class="project-footer">
-            <a href="https://github.com/Tomeratia/StormVision" target="_blank" rel="noopener" class="project-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              Source Code
-            </a>
-          </div>
+  <!-- אודות -->
+  <section id="about">
+    <div class="intro">
+      <div class="profile">
+        <img src="assets/profile.jpg" alt="Tomer Atia">
+        <div class="profile-name">Tomer Atia</div>
+        <div class="profile-role">M.Sc. Student, Computer Science<br>Weizmann Institute of Science</div>
+        <a class="profile-mail" href="mailto:tomeratia44@gmail.com">tomeratia44@gmail.com</a>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/Tomeratia" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="mailto:tomeratia44@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
         </div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-img-wrap"><img src="assets/seaalert.jpg" alt="SeaAlert"></div>
-        <div class="project-body">
-          <p class="project-tag">NLP · Large Language Models</p>
-          <h3 class="project-title">SeaAlert</h3>
-          <p class="project-desc">Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications.</p>
-          <a href="#publications" class="project-published-badge">
-            <i class="bi bi-journal-check"></i> Published in IEEE Access
-          </a>
-          <div class="project-footer">
-            <a href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener" class="project-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              Source Code
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-img-wrap"><img src="assets/cornealseg.jpg" alt="CornealSeg"></div>
-        <div class="project-body">
-          <p class="project-tag">Medical Imaging · Segmentation</p>
-          <h3 class="project-title">CornealSeg</h3>
-          <p class="project-desc">Semantic segmentation of corneal ulcers using ResNet34-UNet and anatomical ROI masking.</p>
-          <div class="project-footer">
-            <a href="https://github.com/Tomeratia/CornealSeg" target="_blank" rel="noopener" class="project-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              Source Code
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- Publications -->
-<section id="publications">
-  <div class="container">
-    <p class="section-label reveal">// Publications</p>
-    <h2 class="section-title reveal">Published Research</h2>
-
-    <div class="publication-card reveal">
-      <p class="publication-venue">IEEE Access</p>
-      <h3 class="publication-title">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</h3>
-      <p class="publication-authors">T. Atia, Y. Aperstein, and A. Apartsin</p>
-      <div class="publication-links">
-        <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener" class="publication-link">
-          <i class="bi bi-file-earmark-text"></i>
-          Read Paper
-        </a>
-        <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener" class="publication-link">
-          <i class="bi bi-box-arrow-up-right"></i>
-          Project Page
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- Contact -->
-<section id="contact">
-  <div class="container">
-    <p class="section-label reveal">// Contact</p>
-    <h2 class="section-title reveal">Get In Touch</h2>
-    <div class="contact-grid">
-      <div class="reveal">
-        <p class="contact-info" style="color:var(--muted);line-height:1.8;margin-bottom:28px;">
-          I'm currently open to research collaborations and interesting opportunities. Feel free to reach out -whether it's a project idea, a question, or just to say hello.
+      <div class="bio">
+        <p>
+          I'm a Computer Science M.Sc. student at the <strong>Weizmann Institute of Science</strong>.
+          I hold a B.Sc. in Computer Science <strong>with high distinction (summa cum laude)</strong> from the
+          <strong>Holon Institute of Technology (HIT)</strong>. My work centers on deep learning, especially
+          computer vision, NLP, and generative AI.
         </p>
-        <div class="contact-links">
-          <a href="mailto:tomeratia44@gmail.com" class="contact-link-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-            tomeratia44@gmail.com
-          </a>
-          <a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener" class="contact-link-row">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            linkedin.com/in/tomer-atia
-          </a>
-          <a href="https://github.com/Tomeratia" target="_blank" rel="noopener" class="contact-link-row">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            github.com/Tomeratia
-          </a>
+        <p>
+          My research focuses on building end-to-end systems that apply deep learning to safety-critical,
+          real-world problems, with a particular emphasis on <strong>maritime applications</strong>. This ranges from
+          synthetic data generation pipelines to ASR-robust NLP classification systems.
+        </p>
+        <p>
+          I use generative models for data augmentation and develop robust architectures that work under
+          real-world constraints, in domains from maritime safety to medical image segmentation.
+        </p>
+        <p>
+          My work on maritime distress communications, <a class="mark-link" href="#publications">SeaAlert</a>,
+          was published in <em>IEEE Access</em>.
+        </p>
+        <div class="interests">
+          Interests: <span>Deep Learning · Computer Vision · Generative AI · NLP</span><br>
+          Tools: <span>Python · SQL · PyTorch · Hugging Face · Git</span>
         </div>
       </div>
-      <div class="reveal">
-        <form action="https://formspree.io/f/xeenvwvd" method="POST" class="needs-validation" novalidate>
-          <div class="form-group">
-            <label>Name</label>
-            <input type="text" name="name" required placeholder="Your name">
-          </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" name="email" required placeholder="your@email.com">
-          </div>
-          <div class="form-group">
-            <label>Message</label>
-            <textarea name="message" required placeholder="What's on your mind?"></textarea>
-          </div>
-          <input type="hidden" name="_captcha" value="false">
-          <button type="submit" class="btn btn-accent">Send Message</button>
-        </form>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- פרסומים -->
+  <section id="publications" class="block">
+    <h2 class="section-title">Publications</h2>
+
+    <div class="pub featured">
+      <div>
+        <div class="pub-badge"><i class="bi bi-award"></i> Published · IEEE Access</div>
+        <div class="pub-title">
+          <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</a>
+        </div>
+        <div class="pub-authors"><span class="me">T. Atia</span>, Y. Aperstein, and A. Apartsin</div>
+        <div class="pub-links">
+          <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">project page</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">paper</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">code</a>
+        </div>
+        <p class="pub-desc">Severity classification that stays robust to speech-recognition noise, combined with LLM-based extraction of key information from maritime distress calls.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Footer -->
+  <hr class="rule">
+
+  <!-- פרויקטים -->
+  <section id="projects" class="block">
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="works">
+
+      <article class="work">
+        <h3>StormVision</h3>
+        <div class="topic">Computer Vision · Diffusion</div>
+        <p>Small-object detection for maritime search-and-rescue in stormy sea conditions, using diffusion-based synthetic data augmentation.</p>
+        <div class="work-links">
+          <a class="mark-link" href="https://github.com/Tomeratia/StormVision" target="_blank" rel="noopener">&gt;Code</a>
+        </div>
+      </article>
+
+      <article class="work published">
+        <a class="badge" href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener"><i class="bi bi-award"></i> Published · IEEE Access</a>
+        <h3>SeaAlert</h3>
+        <div class="topic">NLP · LLMs</div>
+        <p>Robust severity classification and LLM-based information extraction for noisy maritime distress communications.</p>
+        <div class="work-links">
+          <a class="mark-link" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">&gt;Project Page</a>
+          <a class="mark-link" href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">&gt;Code</a>
+        </div>
+      </article>
+
+      <article class="work">
+        <h3>CornealSeg</h3>
+        <div class="topic">Medical Imaging · Segmentation</div>
+        <p>Semantic segmentation of corneal ulcers using a ResNet34-UNet with anatomical ROI masking.</p>
+        <div class="work-links">
+          <a class="mark-link" href="https://github.com/Tomeratia/CornealSeg" target="_blank" rel="noopener">&gt;Code</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- צור קשר -->
+  <section id="contact" class="block">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <p>I'm open to research collaborations and interesting opportunities. Feel free to reach out with a project idea, a question, or just to say hello.</p>
+        <ul class="contact-list">
+          <li><i class="bi bi-envelope"></i><a href="mailto:tomeratia44@gmail.com">tomeratia44@gmail.com</a></li>
+          <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener">linkedin.com/in/tomer-atia</a></li>
+          <li><i class="bi bi-github"></i><a href="https://github.com/Tomeratia" target="_blank" rel="noopener">github.com/Tomeratia</a></li>
+        </ul>
+      </div>
+      <form action="https://formspree.io/f/xeenvwvd" method="POST" class="needs-validation" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" type="text" name="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" type="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" required></textarea>
+        </div>
+        <input type="hidden" name="_captcha" value="false">
+        <button type="submit" class="btn">Send message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
 <footer>
-  <div class="footer-inner">
-    <span class="footer-copy">© 2026 Tomer Atia. All rights reserved.</span>
-    <span class="footer-mono">Built with ♥ in Israel</span>
-  </div>
+  <div class="container">© 2026 Tomer Atia</div>
 </footer>
 
-<!-- Back to top -->
-<button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
-
 <script>
-// Typing hero
-(function() {
-  const el = document.getElementById('typing-text');
-  const phrases = ['Deep Learning', 'Computer Vision', 'NLP', 'Generative AI'];
-  let pi = 0, ci = 0, deleting = false;
-  function tick() {
-    const word = phrases[pi];
-    if (!deleting) {
-      el.textContent = word.slice(0, ++ci);
-      if (ci === word.length) { deleting = true; setTimeout(tick, 1600); return; }
-    } else {
-      el.textContent = word.slice(0, --ci);
-      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
-    }
-    setTimeout(tick, deleting ? 55 : 75);
-  }
-  window.addEventListener('load', () => setTimeout(tick, 400));
-})();
-
-// Scroll progress
-const prog = document.getElementById('scroll-progress');
-window.addEventListener('scroll', () => {
-  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-  prog.style.width = pct + '%';
-}, { passive: true });
-
-// Back to top
-const btt = document.getElementById('back-top');
-window.addEventListener('scroll', () => {
-  btt.classList.toggle('show', window.scrollY > 400);
-}, { passive: true });
-
-// Reveal on scroll
-const reveals = document.querySelectorAll('.reveal');
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
-}, { threshold: 0.1 });
-reveals.forEach(el => ro.observe(el));
-
-// Active nav
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-window.addEventListener('scroll', () => {
-  const pos = window.scrollY + 140;
-  let cur = sections[0].id;
-  sections.forEach(s => { if (pos >= s.offsetTop) cur = s.id; });
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-}, { passive: true });
-
-// Theme toggle
-(function() {
+// מצב כהה / בהיר
+(function () {
   const html = document.documentElement;
   const btn = document.getElementById('theme-toggle');
-  const sun = document.getElementById('theme-icon-sun');
-  const moon = document.getElementById('theme-icon-moon');
-  const saved = localStorage.getItem('theme') || 'light';
+  const icon = btn.querySelector('i');
+  let saved = 'light';
+  try { saved = localStorage.getItem('theme') || 'light'; } catch (e) {}
   function apply(theme) {
     html.setAttribute('data-theme', theme);
-    sun.style.display  = theme === 'dark' ? 'none' : 'block';
-    moon.style.display = theme === 'dark' ? 'block' : 'none';
-    localStorage.setItem('theme', theme);
+    icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+    try { localStorage.setItem('theme', theme); } catch (e) {}
   }
   apply(saved);
-  btn.addEventListener('click', () => {
-    apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
+  btn.addEventListener('click', () => apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 })();
 
-// Mouse spotlight
-(function() {
-  const el = document.getElementById('spotlight');
-  window.addEventListener('mousemove', e => {
-    el.style.left = e.clientX + 'px';
-    el.style.top  = e.clientY + 'px';
-  }, { passive: true });
+// תפריט במובייל
+(function () {
+  const nav = document.getElementById('nav');
+  document.getElementById('menu-toggle').addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 })();
 
-// Count-up stats
-(function() {
-  const stats = document.querySelectorAll('.stat-number[data-target]');
-  const ro = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = +el.dataset.target;
-      const duration = 1200;
-      const start = performance.now();
-      function update(now) {
-        const t = Math.min((now - start) / duration, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-        el.textContent = Number.isInteger(target) ? Math.round(ease * target) : (ease * target).toFixed(2);
-        if (t < 1) requestAnimationFrame(update);
-      }
-      requestAnimationFrame(update);
-      ro.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  stats.forEach(s => ro.observe(s));
+// הדגשת הסעיף הפעיל בתפריט
+(function () {
+  const links = document.querySelectorAll('.nav a[href^="#"]');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function update() {
+    const pos = window.scrollY + 120;
+    let cur = sections[0].id;
+    sections.forEach(s => { if (pos >= s.offsetTop) cur = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = sections[sections.length - 1].id;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 })();
 
-// Form validation
+// ולידציה לטופס
 document.querySelectorAll('.needs-validation').forEach(form => {
   form.addEventListener('submit', e => {
     if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
