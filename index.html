@@ -161,6 +161,8 @@
       border-left: 3px solid var(--link);
     }
     .pub.featured { background: var(--highlight); }
+    .pub.has-img { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+    .pub-img img { width: 100%; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
     .pub-title {
       font-family: var(--sans); font-size: 1.05rem; font-weight: 600;
       color: var(--heading); line-height: 1.45;
@@ -226,6 +228,8 @@
       .intro { grid-template-columns: 1fr; gap: 28px; }
       .profile { max-width: 240px; margin: 0 auto; }
       .pub { padding: 16px 18px; }
+      .pub.has-img { grid-template-columns: 1fr; gap: 16px; }
+      .pub-img { max-width: 420px; }
       .section-title { font-size: 1.9rem; }
     }
     @media (max-width: 560px) {
@@ -297,7 +301,8 @@
   <section id="publications" class="block">
     <h2 class="section-title">Publications</h2>
 
-    <div class="pub featured">
+    <div class="pub featured has-img">
+      <a class="pub-img" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener"><img src="assets/seaalert-example.jpg" alt="SeaAlert example: a noisy ASR transcript of a PAN PAN call, classified as Urgency by RoBERTa (0.92), with MMSI, position and persons on board extracted by GPT-4o-mini"></a>
       <div>
         <div class="pub-title">
           <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</a>
