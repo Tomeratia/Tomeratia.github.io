@@ -174,7 +174,7 @@
 
     /* ─── כרטיסי פרויקטים ─── */
     .works {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
     }
     .work {
       border: 1px solid var(--border); border-radius: 8px;
@@ -210,7 +210,6 @@
 
     /* ─── רספונסיבי ─── */
     @media (max-width: 860px) {
-      .works { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
       body { font-size: 16px; }
@@ -331,18 +330,6 @@
         <p>Small-object detection for maritime search-and-rescue in stormy sea conditions, using diffusion-based synthetic data augmentation.</p>
         <div class="work-links">
           <a class="mark-link" href="https://github.com/Tomeratia/StormVision" target="_blank" rel="noopener">&gt;Code</a>
-        </div>
-      </article>
-
-      <article class="work published">
-        <a class="work-img fig" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener"><img src="assets/seaalert-pipeline.jpg" alt="SeaAlert pipeline: data generation, noisy audio, training, experiments, results"></a>
-        <h3>SeaAlert</h3>
-        <div class="topic">NLP · LLMs</div>
-        <p>Robust severity classification and LLM-based information extraction for noisy maritime distress communications.</p>
-        <div class="pub-note">Published in <em>IEEE Access</em>, 2026</div>
-        <div class="work-links">
-          <a class="mark-link" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">&gt;Project Page</a>
-          <a class="mark-link" href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">&gt;Code</a>
         </div>
       </article>
 
