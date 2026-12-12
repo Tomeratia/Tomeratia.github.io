@@ -69,7 +69,7 @@
     }
     .side-nav a:hover { color: var(--heading); }
     .side-nav a.active { color: var(--heading); border-left-color: var(--heading); font-weight: 500; }
-    .side-links { list-style: none; margin-top: auto; padding-top: 28px; font-size: .9rem; }
+    .side-links { list-style: none; margin-top: 26px; font-size: .9rem; }
     .side-links li { margin-bottom: 7px; }
     .side-links a { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
     .side-links a:hover { color: var(--hover); }
@@ -115,26 +115,10 @@
     .bracket a:hover { text-decoration: underline; }
 
     /* ─── צור קשר ─── */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: start; }
-    .contact-grid p { margin-bottom: 14px; }
+    .contact p { margin-bottom: 14px; max-width: 560px; }
     .contact-list { list-style: none; font-size: .95rem; }
     .contact-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
     .contact-list i { color: var(--muted); width: 18px; }
-    form label { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
-    form .field { margin-bottom: 14px; }
-    form input, form textarea {
-      width: 100%; font: inherit; font-size: .95rem; color: var(--text); background: var(--bg);
-      border: 1px solid var(--border); border-radius: 3px; padding: 9px 12px; outline: none;
-    }
-    form input:focus, form textarea:focus { border-color: var(--heading); }
-    form textarea { min-height: 110px; resize: vertical; }
-    form.was-validated :invalid { border-color: #c0392b; }
-    .btn {
-      font: inherit; font-size: .95rem; font-weight: 500; background: none; color: var(--heading);
-      border: 1px solid var(--heading); border-radius: 3px; padding: 8px 20px; cursor: pointer;
-      transition: background .2s, color .2s;
-    }
-    .btn:hover { background: var(--heading); color: var(--bg); }
 
     /* ─── תחתית ─── */
     footer { margin-top: 56px; padding: 0 0 28px; font-size: .82rem; color: var(--muted); }
@@ -154,7 +138,6 @@
       #theme-toggle { grid-column: 1 / -1; justify-self: start; }
       .content { padding-top: 28px; }
       .entry { grid-template-columns: 96px 1fr; gap: 16px; }
-      .contact-grid { grid-template-columns: 1fr; gap: 26px; }
     }
     @media (max-width: 480px) {
       .entry { grid-template-columns: 1fr; }
@@ -194,24 +177,18 @@
   <section id="about" class="block">
     <h2 class="section-title">About</h2>
     <div class="bio">
-          <p>
-            I'm a Computer Science M.Sc. student at the <strong>Weizmann Institute of Science</strong>.
-            I hold a B.Sc. in Computer Science <strong>with high distinction (summa cum laude)</strong> from the
-            <strong>Holon Institute of Technology (HIT)</strong>. My work centers on deep learning, especially
-            computer vision, NLP, and generative AI.
-          </p>
-          <p>
-            My research focuses on building end-to-end systems that apply deep learning to safety-critical,
-            real-world problems, with a particular emphasis on <strong>maritime applications</strong>. This ranges from
-            synthetic data generation pipelines to ASR-robust NLP classification systems.
-          </p>
-          <p>
-            I use generative models for data augmentation and develop robust architectures that work under
-            real-world constraints, in domains from maritime safety to medical image segmentation.
-            My work on maritime distress communications, <a href="#publications">SeaAlert</a>,
-            was published in <em>IEEE Access</em>.
-          </p>
-        </div>
+      <p>
+        I'm an M.Sc. student in Computer Science at the <strong>Weizmann Institute of Science</strong>.
+        I hold a B.Sc. in Computer Science, <strong>summa cum laude</strong>, from the
+        <strong>Holon Institute of Technology (HIT)</strong>.
+      </p>
+      <p>
+        I work on deep learning for safety-critical, real-world problems, with a focus on
+        <strong>maritime applications</strong>: generative models for synthetic data augmentation, and
+        NLP systems that stay robust to ASR noise. My work on maritime distress communications,
+        <a href="#publications">SeaAlert</a>, was published in <em>IEEE Access</em>.
+      </p>
+    </div>
 
         <div class="interests">
           Interests: <span>Deep Learning · Computer Vision · Generative AI · NLP</span><br>
@@ -229,13 +206,13 @@
       <div>
         <h3><a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</a></h3>
         <div class="authors"><span class="me">T. Atia</span>, Y. Aperstein, and A. Apartsin</div>
-        <div class="venue"><em>IEEE Access</em></div>
+        <div class="venue"><em>IEEE Access</em>, 2026</div>
         <div class="bracket">
           <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">project page</a>
           <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">paper</a>
           <a href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">code</a>
         </div>
-        <p class="desc">A controlled experimental framework for evaluating robust analysis of maritime distress communications over VHF radio. An LLM generates synthetic distress messages, including variants with codewords omitted or replaced. The messages are converted to speech, degraded with simulated VHF noise, and transcribed with Whisper ASR. Transformer classifiers (RoBERTa) degrade more gracefully than lexical baselines under ASR noise and codeword masking, and GPT-4o-mini outperforms regex at extracting noisy structured fields.</p>
+        <p class="desc">A framework for analyzing noisy maritime distress calls: LLM-generated messages are converted to speech, degraded with simulated VHF noise, and transcribed with Whisper. RoBERTa degrades more gracefully than lexical baselines, and GPT-4o-mini beats regex at extracting structured fields.</p>
       </div>
     </div>
   </section>
@@ -272,7 +249,7 @@
   <!-- צור קשר -->
   <section id="contact" class="block">
     <h2 class="section-title">Contact</h2>
-    <div class="contact-grid">
+    <div class="contact">
       <div>
         <p>I'm open to research collaborations and interesting opportunities. Feel free to reach out with a project idea, a question, or just to say hello.</p>
         <ul class="contact-list">
@@ -282,22 +259,6 @@
           <li><i class="ai ai-google-scholar"></i><a href="https://scholar.google.com/citations?user=kfMbX3QAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
         </ul>
       </div>
-      <form action="https://formspree.io/f/xeenvwvd" method="POST" class="needs-validation" novalidate>
-        <div class="field">
-          <label for="f-name">Name</label>
-          <input id="f-name" type="text" name="name" required>
-        </div>
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" type="email" name="email" required>
-        </div>
-        <div class="field">
-          <label for="f-msg">Message</label>
-          <textarea id="f-msg" name="message" required></textarea>
-        </div>
-        <input type="hidden" name="_captcha" value="false">
-        <button type="submit" class="btn">Send message</button>
-      </form>
     </div>
   </section>
 
@@ -337,13 +298,6 @@
   update();
 })();
 
-// ולידציה לטופס
-document.querySelectorAll('.needs-validation').forEach(form => {
-  form.addEventListener('submit', e => {
-    if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
-    form.classList.add('was-validated');
-  });
-});
 </script>
 </body>
 </html>
