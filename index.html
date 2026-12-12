@@ -51,7 +51,7 @@
 
     /* ─── בסיס ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -69,18 +69,36 @@
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
 
-    /* ─── כפתור מצב כהה (בלי פס עליון) ─── */
-    #theme-toggle {
-      position: absolute; top: 18px; right: 24px;
+    /* ─── תפריט עליון בהיר ודק ─── */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .25s;
+    }
+    .header-inner {
+      max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; color: var(--heading); white-space: nowrap; text-decoration: none; }
+    .brand:hover { color: var(--heading); text-decoration: none; }
+    .header-right { display: flex; align-items: center; gap: 18px; }
+    .nav { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav a {
+      color: var(--muted); font-size: .93rem; font-weight: 500; text-decoration: none;
+      padding: 4px 0; border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
+    }
+    .nav a:hover, .nav a.active { color: var(--heading); text-decoration: none; border-bottom-color: var(--heading); }
+    #theme-toggle, #menu-toggle {
       background: none; border: 1px solid var(--border); color: var(--muted);
-      width: 34px; height: 34px; border-radius: 50%;
+      width: 32px; height: 32px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: .9rem; transition: border-color .2s, color .2s;
     }
-    #theme-toggle:hover { border-color: var(--heading); color: var(--heading); }
+    #theme-toggle:hover, #menu-toggle:hover { border-color: var(--heading); color: var(--heading); }
+    #menu-toggle { display: none; font-size: 1.1rem; }
 
     /* ─── פתיח: תמונה + ביו ─── */
-    #about { padding: 64px 0 8px; }
+    #about { padding: 48px 0 8px; }
     .intro {
       display: grid;
       grid-template-columns: 230px 1fr;
@@ -196,6 +214,16 @@
     }
     @media (max-width: 720px) {
       body { font-size: 16px; }
+      #menu-toggle { display: inline-flex; }
+      .nav {
+        display: none; position: absolute; top: 60px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg);
+        padding: 4px 24px 12px; border-bottom: 1px solid var(--border);
+      }
+      .nav.open { display: flex; }
+      .nav li { width: 100%; }
+      .nav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+      .nav li:last-child a { border-bottom: none; }
       .intro { grid-template-columns: 1fr; gap: 28px; }
       .profile { max-width: 240px; margin: 0 auto; }
       .pub { padding: 16px 18px; }
@@ -203,15 +231,29 @@
     }
     @media (max-width: 560px) {
       .works { grid-template-columns: 1fr; }
-      .container { padding: 0 16px; }
-      #theme-toggle { right: 16px; }
+      .container, .header-inner { padding: 0 16px; }
+      .nav { padding: 4px 16px 12px; }
     }
   </style>
 </head>
 <body>
 
 
-<button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon"></i></button>
+<!-- תפריט עליון -->
+<header>
+  <div class="header-inner">
+    <a href="#about" class="brand">Tomer Atia</a>
+    <div class="header-right">
+      <ul class="nav" id="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+      <button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon"></i></button>
+      <button id="menu-toggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
 
 <main class="container">
 
@@ -341,6 +383,27 @@
   btn.addEventListener('click', () => apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 })();
 
+// תפריט במובייל
+(function () {
+  const nav = document.getElementById('nav');
+  document.getElementById('menu-toggle').addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+})();
+
+// הדגשת הסעיף הפעיל בתפריט
+(function () {
+  const links = document.querySelectorAll('.nav a[href^="#"]');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function update() {
+    const pos = window.scrollY + 120;
+    let cur = sections[0].id;
+    sections.forEach(s => { if (pos >= s.offsetTop) cur = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = sections[sections.length - 1].id;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 </script>
 </body>
 </html>
