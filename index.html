@@ -53,39 +53,42 @@
     strong { font-weight: 600; color: var(--heading); }
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
-    /* ─── שורה עליונה דקה (בלי פס שחור) ─── */
-    .topbar {
-      max-width: var(--maxw); margin: 0 auto; padding: 22px 24px 0;
-      display: flex; justify-content: flex-end; align-items: center; gap: 22px;
-      font-size: .9rem;
+    /* ─── פריסה: סרגל צד קבוע משמאל, תוכן מימין ─── */
+    .layout { max-width: 1080px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 250px 1fr; gap: 64px; }
+    .sidebar { position: sticky; top: 0; align-self: start; height: 100vh; padding: 48px 0 28px; display: flex; flex-direction: column; }
+    .sidebar .portrait img { width: 150px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--border); }
+    .sidebar h1 {
+      font-family: var(--serif); font-weight: 500; font-size: 2rem; line-height: 1.1;
+      color: var(--heading); margin-top: 20px; letter-spacing: -.01em;
     }
-    .topbar a { color: var(--muted); text-decoration: none; }
-    .topbar a:hover, .topbar a.active { color: var(--heading); }
+    .sidebar .role { font-family: var(--serif); font-style: italic; font-size: 1.02rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .side-nav { list-style: none; margin-top: 30px; border-left: 1px solid var(--border); }
+    .side-nav a {
+      display: block; padding: 4px 0 4px 14px; margin-left: -1px; border-left: 2px solid transparent;
+      color: var(--muted); text-decoration: none; font-size: .93rem;
+    }
+    .side-nav a:hover { color: var(--heading); }
+    .side-nav a.active { color: var(--heading); border-left-color: var(--heading); font-weight: 500; }
+    .side-links { list-style: none; margin-top: auto; padding-top: 28px; font-size: .9rem; }
+    .side-links li { margin-bottom: 7px; }
+    .side-links a { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+    .side-links a:hover { color: var(--hover); }
+    .side-links i { width: 16px; text-align: center; color: var(--muted); }
     #theme-toggle {
-      background: none; border: none; color: var(--muted);
-      cursor: pointer; font-size: 1rem; padding: 4px; line-height: 1;
+      margin-top: 14px; align-self: flex-start; background: none; border: 1px solid var(--border); border-radius: 3px;
+      color: var(--muted); cursor: pointer; font: inherit; font-size: .82rem; padding: 4px 10px;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    #theme-toggle:hover { color: var(--heading); }
+    #theme-toggle:hover { color: var(--heading); border-color: var(--heading); }
 
-    /* ─── פתיח: טקסט משמאל, תמונה מימין ─── */
-    #about { padding: 40px 0 8px; }
-    .intro { display: grid; grid-template-columns: 1fr 200px; gap: 48px; align-items: start; }
-    h1 {
-      font-family: var(--serif); font-weight: 500;
-      font-size: 2.9rem; line-height: 1.05; color: var(--heading); letter-spacing: -.01em;
-    }
-    .role { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--muted); margin-top: 6px; }
-    .mail { font-family: var(--mono); font-size: .85rem; color: var(--muted); margin-top: 10px; }
-    .bio { margin-top: 24px; }
-    .bio p { margin-bottom: 14px; }
-    .links { margin-top: 18px; font-size: .95rem; }
-    .links .sep { color: var(--muted); margin: 0 6px; }
-    .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
-    .interests { margin-top: 20px; font-size: .9rem; color: var(--muted); }
+    .content { padding: 48px 0 0; min-width: 0; }
+    #about .bio p { margin-bottom: 14px; }
+    .interests { margin-top: 18px; font-size: .9rem; color: var(--muted); }
     .interests span { color: var(--text); }
 
     /* ─── כותרות סעיפים ─── */
     section.block { padding-top: 48px; }
+    .content > section:first-child { padding-top: 0; }
     .section-title {
       font-family: var(--serif); font-weight: 500; font-size: 1.55rem; color: var(--heading);
       padding-bottom: 8px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
@@ -135,45 +138,62 @@
 
     /* ─── תחתית ─── */
     footer { margin-top: 56px; padding: 0 0 28px; font-size: .82rem; color: var(--muted); }
-    footer .container > div { border-top: 1px solid var(--border); padding-top: 18px; }
+    footer > div { border-top: 1px solid var(--border); padding-top: 18px; }
 
-    /* ─── רספונסיבי ─── */
-    @media (max-width: 720px) {
+    /* ─── רספונסיבי: בטלפון הסרגל הופך לכותרת רגילה ─── */
+    @media (max-width: 860px) {
       body { font-size: 16px; }
-      .intro { grid-template-columns: 1fr; gap: 24px; }
-      .portrait { order: -1; max-width: 160px; }
-      h1 { font-size: 2.3rem; }
+      .layout { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+      .sidebar { position: static; height: auto; padding: 32px 0 8px; display: grid; grid-template-columns: 96px 1fr; column-gap: 18px; align-items: center; }
+      .sidebar .portrait { grid-row: span 2; }
+      .sidebar .portrait img { width: 96px; }
+      .sidebar h1 { margin-top: 0; font-size: 1.7rem; }
+      .side-nav { display: none; }
+      .side-links { grid-column: 1 / -1; margin-top: 18px; padding-top: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+      .side-links li { margin: 0; }
+      #theme-toggle { grid-column: 1 / -1; }
+      .content { padding-top: 28px; }
       .entry { grid-template-columns: 96px 1fr; gap: 16px; }
       .contact-grid { grid-template-columns: 1fr; gap: 26px; }
     }
     @media (max-width: 480px) {
       .entry { grid-template-columns: 1fr; }
       .thumb { max-width: 180px; }
-      .container, .topbar { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
 <body>
 
-<!-- תפריט דק -->
-<nav class="topbar">
-  <a href="#publications">Publications</a>
-  <a href="#projects">Projects</a>
-  <a href="#contact">Contact</a>
-  <button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon"></i></button>
-</nav>
+<div class="layout">
 
-<main class="container">
+<!-- סרגל צד קבוע -->
+<aside class="sidebar">
+  <div class="portrait"><img src="assets/profile.jpg?v=2" alt="Tomer Atia"></div>
+  <h1>Tomer Atia</h1>
+  <div class="role">M.Sc. Student in Computer Science<br>Weizmann Institute of Science</div>
+
+  <ul class="side-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <ul class="side-links">
+    <li><a href="mailto:tomeratia44@gmail.com"><i class="bi bi-envelope"></i>Email</a></li>
+    <li><a href="https://scholar.google.com/citations?user=kfMbX3QAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Google Scholar</a></li>
+    <li><a href="https://github.com/Tomeratia" target="_blank" rel="noopener"><i class="bi bi-github"></i>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i>LinkedIn</a></li>
+  </ul>
+  <button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon"></i><span>Dark</span></button>
+</aside>
+
+<main class="content">
 
   <!-- אודות -->
-  <section id="about">
-    <div class="intro">
-      <div>
-        <h1>Tomer Atia</h1>
-        <div class="role">M.Sc. Student, Computer Science, Weizmann Institute of Science</div>
-        <div class="mail">tomeratia44 [at] gmail.com</div>
-
-        <div class="bio">
+  <section id="about" class="block">
+    <h2 class="section-title">About</h2>
+    <div class="bio">
           <p>
             I'm a Computer Science M.Sc. student at the <strong>Weizmann Institute of Science</strong>.
             I hold a B.Sc. in Computer Science <strong>with high distinction (summa cum laude)</strong> from the
@@ -193,23 +213,11 @@
           </p>
         </div>
 
-        <div class="links">
-          <a href="mailto:tomeratia44@gmail.com">Email</a><span class="sep">/</span>
-          <a href="https://scholar.google.com/citations?user=kfMbX3QAAAAJ" target="_blank" rel="noopener">Google Scholar</a><span class="sep">/</span>
-          <a href="https://github.com/Tomeratia" target="_blank" rel="noopener">GitHub</a><span class="sep">/</span>
-          <a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-
         <div class="interests">
           Interests: <span>Deep Learning · Computer Vision · Generative AI · NLP</span><br>
           Tools: <span>Python · SQL · PyTorch · Hugging Face · Git</span>
         </div>
-      </div>
-
-      <div class="portrait">
-        <img src="assets/profile.jpg?v=2" alt="Tomer Atia">
-      </div>
-    </div>
+      
   </section>
 
   <!-- פרסומים -->
@@ -293,11 +301,9 @@
     </div>
   </section>
 
+  <footer><div>© 2026 Tomer Atia</div></footer>
 </main>
-
-<footer>
-  <div class="container"><div>© 2026 Tomer Atia</div></div>
-</footer>
+</div>
 
 <script>
 // מצב כהה / בהיר
@@ -310,6 +316,7 @@
   function apply(theme) {
     html.setAttribute('data-theme', theme);
     icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+    btn.querySelector('span').textContent = theme === 'dark' ? 'Light' : 'Dark';
     try { localStorage.setItem('theme', theme); } catch (e) {}
   }
   apply(saved);
@@ -318,10 +325,10 @@
 
 // הדגשת הסעיף הפעיל בתפריט
 (function () {
-  const links = document.querySelectorAll('.topbar a[href^="#"]');
+  const links = document.querySelectorAll('.side-nav a[href^="#"]');
   const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   function update() {
-    const pos = window.scrollY + 120;
+    const pos = window.scrollY + 80;
     let cur = null;
     sections.forEach(s => { if (pos >= s.offsetTop) cur = s.id; });
     links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
