@@ -96,11 +96,9 @@
     #about { padding: 48px 0 8px; }
     .intro {
       display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 48px;
-      align-items: start;
+      gap: 28px;
     }
-    .profile { text-align: center; }
+    .profile { text-align: center; max-width: 240px; margin: 0 auto; }
     .profile img {
       width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
       border-radius: 4px;
@@ -121,6 +119,7 @@
     .socials a:hover { color: var(--link); text-decoration: none; }
     .socials .ai { font-size: 1.6rem; }
 
+    .bio { max-width: 720px; margin: 0 auto; }
     .bio p { margin-bottom: 16px; }
     .bio p:last-child { margin-bottom: 0; }
     .interests {
@@ -211,8 +210,6 @@
       .nav li { width: 100%; }
       .nav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
       .nav li:last-child a { border-bottom: none; }
-      .intro { grid-template-columns: 1fr; gap: 28px; }
-      .profile { max-width: 240px; margin: 0 auto; }
       .pub { padding: 16px 18px; }
       .pub.has-img { grid-template-columns: 1fr; gap: 16px; }
       .pub-img { max-width: 420px; }
