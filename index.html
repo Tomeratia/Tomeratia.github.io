@@ -21,10 +21,9 @@
       --muted:     #6e6e6e;
       --rule:      #000000;
       --border:    #e2e2e2;
-      --link:      #000000;
-      --link-hover:#555555;
-      --mark:      rgba(0, 0, 0, .10);
-      --highlight: #f4f4f4;
+      --link:      #0b5c7a;
+      --link-hover:#083f54;
+      --highlight: #f2f7f9;
       --header-bg: #000000;
       --header-fg: #ffffff;
       --badge:     #444444;
@@ -40,10 +39,9 @@
       --muted:     #8c8c8c;
       --rule:      #ffffff;
       --border:    #2a2a2a;
-      --link:      #ffffff;
-      --link-hover:#bdbdbd;
-      --mark:      rgba(255, 255, 255, .14);
-      --highlight: #181818;
+      --link:      #6cc0dd;
+      --link-hover:#a3d9ec;
+      --highlight: #131b1f;
       --header-bg: #000000;
       --header-fg: #ffffff;
       --badge:     #bdbdbd;
@@ -87,7 +85,7 @@
       color: var(--muted); font-size: .93rem; font-weight: 500; text-decoration: none;
       padding: 4px 0; border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
-    .nav a:hover, .nav a.active { color: var(--heading); text-decoration: none; border-bottom-color: var(--heading); }
+    .nav a:hover, .nav a.active { color: var(--heading); text-decoration: none; border-bottom-color: var(--link); }
     #theme-toggle, #menu-toggle {
       background: none; border: 1px solid var(--border); color: var(--muted);
       width: 32px; height: 32px; border-radius: 50%;
@@ -123,7 +121,7 @@
       font-size: 1.4rem;
       transition: color .2s;
     }
-    .socials a:hover { color: var(--muted); text-decoration: none; }
+    .socials a:hover { color: var(--link); text-decoration: none; }
     .socials .ai { font-size: 1.6rem; }
 
     .bio p { margin-bottom: 16px; }
@@ -135,23 +133,19 @@
     }
     .interests span { color: var(--text); }
 
-    /* ─── קישור מודגש בסגנון מרקר ─── */
-    .mark-link {
-      color: var(--heading); font-weight: 500;
-      background: linear-gradient(transparent 55%, var(--mark) 55%);
-      padding: 0 2px;
-    }
-    .mark-link:hover { color: var(--heading); text-decoration: none; background: var(--mark); }
-
     /* ─── כותרות סעיפים ─── */
     section.block { padding: 8px 0 12px; }
-    hr.rule { border: none; border-top: 2px solid var(--rule); margin: 44px 0 0; }
+    hr.rule { border: none; border-top: 1px solid var(--border); margin: 44px 0 0; }
     .section-title {
       font-family: var(--serif);
       font-size: 2.3rem; font-weight: 500;
       color: var(--heading);
       letter-spacing: -.005em;
       margin: 26px 0 22px;
+    }
+    .section-title::after {
+      content: ''; display: block; width: 44px; height: 3px;
+      margin-top: 10px; border-radius: 2px; background: var(--link);
     }
 
     /* ─── פרסומים (שורה עם תמונה ממוזערת) ─── */
@@ -283,7 +277,7 @@
           <strong>Holon Institute of Technology (HIT)</strong>, <strong>summa cum laude</strong>,
           where I conducted research in AI, deep learning, and NLP, focusing on synthetic data
           generation and severity classification for noisy maritime distress calls. This work was published in
-          <a class="mark-link" href="#publications"><em>IEEE Access</em></a>.
+          <a href="#publications"><em>IEEE Access</em></a>.
         </p>
         <div class="interests">
           Tools: <span>Python · SQL · PyTorch · Hugging Face · Git</span>
@@ -322,7 +316,7 @@
 
   <!-- פרויקטים -->
   <section id="projects" class="block">
-    <h2 class="section-title">Selected Projects</h2>
+    <h2 class="section-title">Projects</h2>
     <div class="works">
 
       <article class="work">
@@ -331,7 +325,7 @@
         <div class="topic">Computer Vision · Diffusion</div>
         <p>Small-object detection for maritime search-and-rescue in stormy sea conditions, using diffusion-based synthetic data augmentation.</p>
         <div class="work-links">
-          <a class="mark-link" href="https://github.com/Tomeratia/StormVision" target="_blank" rel="noopener">&gt;Code</a>
+          <a href="https://github.com/Tomeratia/StormVision" target="_blank" rel="noopener">code</a>
         </div>
       </article>
 
@@ -341,7 +335,7 @@
         <div class="topic">Medical Imaging · Segmentation</div>
         <p>Semantic segmentation of corneal ulcers using a ResNet34-UNet with anatomical ROI masking.</p>
         <div class="work-links">
-          <a class="mark-link" href="https://github.com/Tomeratia/CornealSeg" target="_blank" rel="noopener">&gt;Code</a>
+          <a href="https://github.com/Tomeratia/CornealSeg" target="_blank" rel="noopener">code</a>
         </div>
       </article>
 
