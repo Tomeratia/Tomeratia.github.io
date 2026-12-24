@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tomer Atia</title>
   <meta name="description" content="Tomer Atia - Computer Science M.Sc. Student at the Weizmann Institute of Science">
-  <link rel="icon" href="assets/profile.jpg?v=3">
+  <link rel="icon" href="assets/profile.jpg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
 
     /* ─── בסיס ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -63,47 +63,39 @@
     }
     img { display: block; max-width: 100%; }
     a { color: var(--link); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
-    .nav a, .brand, .socials a, .pub-title a { text-decoration: none; }
+    .socials a, .pub-title a { text-decoration: none; }
     a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 3px; }
     strong { font-weight: 600; color: var(--heading); }
     .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
-    /* ─── כותרת עליונה ─── */
+
+    /* ─── תפריט עליון בהיר ודק ─── */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: var(--header-bg);
-      color: var(--header-fg);
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      transition: background .25s;
     }
     .header-inner {
-      max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
-      height: 68px;
+      max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: 60px;
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
-    .brand {
-      font-family: var(--serif);
-      font-size: 1.7rem; font-weight: 500;
-      color: var(--header-fg);
-      letter-spacing: .005em;
-      white-space: nowrap;
-    }
-    .brand:hover { color: var(--header-fg); text-decoration: none; }
-    .nav { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .brand { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; color: var(--heading); white-space: nowrap; text-decoration: none; }
+    .brand:hover { color: var(--heading); text-decoration: none; }
+    .header-right { display: flex; align-items: center; gap: 18px; }
+    .nav { display: flex; align-items: center; gap: 24px; list-style: none; }
     .nav a {
-      color: rgba(255,255,255,.78);
-      font-size: .95rem; font-weight: 500;
-      padding: 4px 0;
-      border-bottom: 2px solid transparent;
-      transition: color .2s, border-color .2s;
+      color: var(--muted); font-size: .93rem; font-weight: 500; text-decoration: none;
+      padding: 4px 0; border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
-    .nav a:hover, .nav a.active { color: #fff; text-decoration: none; border-bottom-color: #fff; }
-    #theme-toggle {
-      background: none; border: 1px solid rgba(255,255,255,.3); color: rgba(255,255,255,.85);
+    .nav a:hover, .nav a.active { color: var(--heading); text-decoration: none; border-bottom-color: var(--heading); }
+    #theme-toggle, #menu-toggle {
+      background: none; border: 1px solid var(--border); color: var(--muted);
       width: 32px; height: 32px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: .9rem; transition: border-color .2s, color .2s;
     }
-    #theme-toggle:hover { border-color: #fff; color: #fff; }
-    #menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    #theme-toggle:hover, #menu-toggle:hover { border-color: var(--heading); color: var(--heading); }
+    #menu-toggle { display: none; font-size: 1.1rem; }
 
     /* ─── פתיח: תמונה + ביו ─── */
     #about { padding: 48px 0 8px; }
@@ -122,7 +114,7 @@
       font-family: var(--serif); font-size: 1.35rem; font-weight: 500;
       color: var(--heading); margin-top: 14px; line-height: 1.3;
     }
-    .profile-role { font-size: .9rem; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+    .profile-role { font-size: .9rem; color: var(--muted); line-height: 1.5; margin-top: 14px; }
     .profile-mail { font-size: .88rem; margin-top: 10px; display: inline-block; }
     .socials { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
     .socials a {
@@ -169,6 +161,8 @@
       border-left: 3px solid var(--link);
     }
     .pub.featured { background: var(--highlight); }
+    .pub.has-img { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+    .pub-img img { width: 100%; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
     .pub-title {
       font-family: var(--sans); font-size: 1.05rem; font-weight: 600;
       color: var(--heading); line-height: 1.45;
@@ -182,7 +176,7 @@
 
     /* ─── כרטיסי פרויקטים ─── */
     .works {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
     }
     .work {
       border: 1px solid var(--border); border-radius: 8px;
@@ -203,31 +197,11 @@
     .pub-note { font-size: .95rem; font-weight: 600; color: var(--heading); margin-top: 4px; }
     .work .pub-note { font-size: .9rem; margin-top: 10px; }
     .work .work-links { margin-top: 12px; display: flex; gap: 14px; font-size: .9rem; }
+    .work-img { display: block; margin: -20px -20px 16px; border-bottom: 1px solid var(--border); border-radius: 7px 7px 0 0; overflow: hidden; }
+    .work-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .work-img.fig img { object-fit: contain; background: #fff; padding: 8px; }
+    .work.published .work-img { margin: -20px -20px 16px; border-radius: 6px 6px 0 0; }
 
-    /* ─── צור קשר ─── */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
-    .contact-grid p { margin-bottom: 16px; }
-    .contact-list { list-style: none; font-size: .95rem; }
-    .contact-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .contact-list i { color: var(--muted); width: 18px; }
-    form label { display: block; font-size: .85rem; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
-    form .field { margin-bottom: 14px; }
-    form input, form textarea {
-      width: 100%; font: inherit; font-size: .95rem;
-      color: var(--text); background: var(--bg);
-      border: 1px solid var(--border); border-radius: 4px;
-      padding: 9px 12px; outline: none; transition: border-color .2s;
-    }
-    form input:focus, form textarea:focus { border-color: var(--link); }
-    form textarea { min-height: 110px; resize: vertical; }
-    form.was-validated :invalid { border-color: #c0392b; }
-    .btn {
-      font: inherit; font-size: .95rem; font-weight: 500;
-      background: var(--heading); color: var(--bg);
-      border: none; border-radius: 4px; padding: 9px 22px; cursor: pointer;
-      transition: opacity .2s;
-    }
-    .btn:hover { opacity: .85; }
 
     /* ─── תחתית ─── */
     footer {
@@ -238,44 +212,45 @@
 
     /* ─── רספונסיבי ─── */
     @media (max-width: 860px) {
-      .works { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 28px; }
     }
     @media (max-width: 720px) {
       body { font-size: 16px; }
-      #menu-toggle { display: inline-block; }
+      #menu-toggle { display: inline-flex; }
       .nav {
-        display: none; position: absolute; top: 68px; left: 0; right: 0;
-        flex-direction: column; gap: 0; background: var(--header-bg);
-        padding: 8px 24px 16px;
+        display: none; position: absolute; top: 60px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg);
+        padding: 4px 24px 12px; border-bottom: 1px solid var(--border);
       }
       .nav.open { display: flex; }
       .nav li { width: 100%; }
-      .nav a { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .nav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
+      .nav li:last-child a { border-bottom: none; }
       .intro { grid-template-columns: 1fr; gap: 28px; }
       .profile { max-width: 240px; margin: 0 auto; }
       .pub { padding: 16px 18px; }
+      .pub.has-img { grid-template-columns: 1fr; gap: 16px; }
+      .pub-img { max-width: 420px; }
       .section-title { font-size: 1.9rem; }
     }
     @media (max-width: 560px) {
       .works { grid-template-columns: 1fr; }
       .container, .header-inner { padding: 0 16px; }
-      .brand { font-size: 1.45rem; }
+      .nav { padding: 4px 16px 12px; }
     }
   </style>
 </head>
 <body>
 
-<!-- כותרת עליונה -->
+
+<!-- תפריט עליון -->
 <header>
   <div class="header-inner">
     <a href="#about" class="brand">Tomer Atia</a>
-    <div style="display:flex;align-items:center;gap:18px;">
+    <div class="header-right">
       <ul class="nav" id="nav">
         <li><a href="#about">About</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
       <button id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon"></i></button>
       <button id="menu-toggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
@@ -289,8 +264,7 @@
   <section id="about">
     <div class="intro">
       <div class="profile">
-        <img src="assets/profile.jpg?v=3" alt="Tomer Atia">
-        <div class="profile-name">Tomer Atia</div>
+        <img src="assets/profile.jpg?v=2" alt="Tomer Atia">
         <div class="profile-role">M.Sc. Student, Computer Science<br>Weizmann Institute of Science</div>
         <div class="socials">
           <a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
@@ -302,26 +276,17 @@
 
       <div class="bio">
         <p>
-          I'm a Computer Science M.Sc. student at the <strong>Weizmann Institute of Science</strong>.
-          I hold a B.Sc. in Computer Science <strong>with high distinction (summa cum laude)</strong> from the
-          <strong>Holon Institute of Technology (HIT)</strong>. My work centers on deep learning, especially
-          computer vision, NLP, and generative AI.
+          I'm an M.Sc. student in Computer Science at the <strong>Weizmann Institute of Science</strong>.
+          My research interests are computer vision, deep learning, and generative AI.
         </p>
         <p>
-          My research focuses on building end-to-end systems that apply deep learning to safety-critical,
-          real-world problems, with a particular emphasis on <strong>maritime applications</strong>. This ranges from
-          synthetic data generation pipelines to ASR-robust NLP classification systems.
-        </p>
-        <p>
-          I use generative models for data augmentation and develop robust architectures that work under
-          real-world constraints, in domains from maritime safety to medical image segmentation.
-        </p>
-        <p>
-          My work on maritime distress communications, <a class="mark-link" href="#publications">SeaAlert</a>,
-          was published in <em>IEEE Access</em>.
+          Before that, I completed my B.Sc. in Computer Science at the
+          <strong>Holon Institute of Technology (HIT)</strong>, <strong>summa cum laude</strong>,
+          where I conducted research in AI, deep learning, and NLP, focusing on synthetic data
+          generation and severity classification for noisy maritime distress calls. This work was published in
+          <a class="mark-link" href="#publications"><em>IEEE Access</em></a>.
         </p>
         <div class="interests">
-          Interests: <span>Deep Learning · Computer Vision · Generative AI · NLP</span><br>
           Tools: <span>Python · SQL · PyTorch · Hugging Face · Git</span>
         </div>
       </div>
@@ -334,13 +299,14 @@
   <section id="publications" class="block">
     <h2 class="section-title">Publications</h2>
 
-    <div class="pub featured">
+    <div class="pub featured has-img">
+      <a class="pub-img" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener"><img src="assets/seaalert-example.jpg" alt="SeaAlert example: a noisy ASR transcript of a PAN PAN call, classified as Urgency by RoBERTa (0.92), with MMSI, position and persons on board extracted by GPT-4o-mini"></a>
       <div>
         <div class="pub-title">
           <a href="https://ieeexplore.ieee.org/document/11592329" target="_blank" rel="noopener">SeaAlert: Robust Severity Classification and LLM-Based Information Extraction for Noisy Maritime Distress Communications</a>
         </div>
         <div class="pub-authors"><span class="me">T. Atia</span>, Y. Aperstein, and A. Apartsin</div>
-        <div class="pub-note">Published in <em>IEEE Access</em></div>
+        <div class="pub-note">Published in <em>IEEE Access</em>, 2026</div>
         <div class="pub-links">
           <a href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">project page</a>
           <span aria-hidden="true">/</span>
@@ -348,7 +314,7 @@
           <span aria-hidden="true">/</span>
           <a href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">code</a>
         </div>
-        <p class="pub-desc">A controlled experimental framework for evaluating robust analysis of maritime distress communications over VHF radio. An LLM generates synthetic distress messages, including variants with codewords omitted or replaced. The messages are converted to speech, degraded with simulated VHF noise, and transcribed with Whisper ASR. Transformer classifiers (RoBERTa) degrade more gracefully than lexical baselines under ASR noise and codeword masking, and GPT-4o-mini outperforms regex at extracting noisy structured fields.</p>
+        <p class="pub-desc">A framework for analyzing noisy maritime distress calls: LLM-generated messages are converted to speech, degraded with simulated VHF noise, and transcribed with Whisper. RoBERTa degrades more gracefully than lexical baselines, and GPT-4o-mini beats regex at extracting structured fields.</p>
       </div>
     </div>
   </section>
@@ -361,6 +327,7 @@
     <div class="works">
 
       <article class="work">
+        <a class="work-img" href="https://github.com/Tomeratia/StormVision" target="_blank" rel="noopener"><img src="assets/stormvision-example.jpg" alt="StormVision: synthetic storm scene with boats, generated by the augmentation pipeline"></a>
         <h3>StormVision</h3>
         <div class="topic">Computer Vision · Diffusion</div>
         <p>Small-object detection for maritime search-and-rescue in stormy sea conditions, using diffusion-based synthetic data augmentation.</p>
@@ -369,18 +336,8 @@
         </div>
       </article>
 
-      <article class="work published">
-        <h3>SeaAlert</h3>
-        <div class="topic">NLP · LLMs</div>
-        <p>Robust severity classification and LLM-based information extraction for noisy maritime distress communications.</p>
-        <div class="pub-note">Published in <em>IEEE Access</em></div>
-        <div class="work-links">
-          <a class="mark-link" href="https://tomeratia.github.io/SeaAlert" target="_blank" rel="noopener">&gt;Project Page</a>
-          <a class="mark-link" href="https://github.com/Tomeratia/SeaAlert" target="_blank" rel="noopener">&gt;Code</a>
-        </div>
-      </article>
-
       <article class="work">
+        <a class="work-img" href="https://github.com/Tomeratia/CornealSeg" target="_blank" rel="noopener"><img src="assets/cornealseg-overlay.jpg" alt="CornealSeg: corneal ulcer image with the segmentation outlined"></a>
         <h3>CornealSeg</h3>
         <div class="topic">Medical Imaging · Segmentation</div>
         <p>Semantic segmentation of corneal ulcers using a ResNet34-UNet with anatomical ROI masking.</p>
@@ -392,39 +349,6 @@
     </div>
   </section>
 
-  <hr class="rule">
-
-  <!-- צור קשר -->
-  <section id="contact" class="block">
-    <h2 class="section-title">Contact</h2>
-    <div class="contact-grid">
-      <div>
-        <p>I'm open to research collaborations and interesting opportunities. Feel free to reach out with a project idea, a question, or just to say hello.</p>
-        <ul class="contact-list">
-          <li><i class="bi bi-envelope"></i><a href="mailto:tomeratia44@gmail.com">tomeratia44@gmail.com</a></li>
-          <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/tomer-atia" target="_blank" rel="noopener">linkedin.com/in/tomer-atia</a></li>
-          <li><i class="bi bi-github"></i><a href="https://github.com/Tomeratia" target="_blank" rel="noopener">github.com/Tomeratia</a></li>
-          <li><i class="ai ai-google-scholar"></i><a href="https://scholar.google.com/citations?user=kfMbX3QAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-        </ul>
-      </div>
-      <form action="https://formspree.io/f/xeenvwvd" method="POST" class="needs-validation" novalidate>
-        <div class="field">
-          <label for="f-name">Name</label>
-          <input id="f-name" type="text" name="name" required>
-        </div>
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" type="email" name="email" required>
-        </div>
-        <div class="field">
-          <label for="f-msg">Message</label>
-          <textarea id="f-msg" name="message" required></textarea>
-        </div>
-        <input type="hidden" name="_captcha" value="false">
-        <button type="submit" class="btn">Send message</button>
-      </form>
-    </div>
-  </section>
 
 </main>
 
@@ -470,14 +394,6 @@
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();
-
-// ולידציה לטופס
-document.querySelectorAll('.needs-validation').forEach(form => {
-  form.addEventListener('submit', e => {
-    if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); }
-    form.classList.add('was-validated');
-  });
-});
 </script>
 </body>
 </html>
